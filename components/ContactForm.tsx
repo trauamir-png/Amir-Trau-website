@@ -7,6 +7,12 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
 
+declare global {
+  interface Window {
+    pulse?: { track: (eventName: string, properties?: Record<string, unknown>) => void };
+  }
+}
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
@@ -33,6 +39,7 @@ export default function ContactForm() {
       if (!res.ok) throw new Error("failed");
       setStatus("sent");
       sendGTMEvent({ event: "form_submit", form_name: "contact" });
+      window.pulse?.track("contact_form_submit");
       form.reset();
     } catch {
       setStatus("error");
