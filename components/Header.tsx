@@ -2,19 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { visibleNavLinks } from "@/lib/nav";
+import { ctaHref, visibleNavLinks } from "@/lib/nav";
 
 export default function Header({ showWork }: { showWork: boolean }) {
-  const pathname = usePathname();
   const navLinks = visibleNavLinks(showWork);
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="border-b border-white/10 bg-brand-ink text-white">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
+    <header className="bg-brand-navy text-white">
+      <div className="mx-auto flex h-[68px] w-full max-w-[1180px] items-center justify-between px-5 md:h-[84px] md:px-8">
+        <Link
+          href="/"
+          aria-label="AMIR TRAU"
+          className="flex items-center rounded focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+          onClick={() => setOpen(false)}
+        >
+          {/* The SVG has built-in padding: 54px/72px renders the mark at 30px/40px tall. */}
           <Image
             src="/brand/logo-horizontal-no-tagline-for-dark-bg.svg"
             alt="AMIR TRAU"
@@ -22,53 +26,54 @@ export default function Header({ showWork }: { showWork: boolean }) {
             height={184}
             priority
             unoptimized
-            className="h-14 w-auto md:h-20"
+            className="h-[54px] w-auto md:h-[72px]"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-brand-lime ${
-                  active ? "text-brand-lime" : "text-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="פתיחת תפריט"
-          aria-expanded={open}
-        >
-          <span className="sr-only">תפריט</span>
-          <div className="flex flex-col gap-1.5">
-            <span className="h-0.5 w-5 bg-white" />
-            <span className="h-0.5 w-5 bg-white" />
-            <span className="h-0.5 w-5 bg-white" />
-          </div>
-        </button>
-      </div>
-
-      {open && (
-        <nav className="flex flex-col gap-1 border-t border-white/10 bg-brand-ink px-6 py-4 md:hidden">
+        <nav className="hidden items-center gap-[30px] text-base md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-brand-lime"
-              onClick={() => setOpen(false)}
+              className={
+                link.href === ctaHref
+                  ? "border-b-2 border-brand-orange pb-0.5"
+                  : "opacity-85 transition-opacity hover:opacity-100"
+              }
             >
               {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          className="relative h-11 w-11 rounded-full shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.4)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "סגירת תפריט" : "פתיחת תפריט"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
+          <span aria-hidden className="absolute inset-x-3 top-[17px] h-0.5 bg-white" />
+          <span aria-hidden className="absolute inset-x-3 top-[25px] h-0.5 bg-white" />
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          id="mobile-menu"
+          className="flex flex-col border-t border-white/15 bg-brand-navy px-5 py-3 md:hidden"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`py-3 text-lg ${link.href === ctaHref ? "text-white" : "text-white/85"}`}
+              onClick={() => setOpen(false)}
+            >
+              <span className={link.href === ctaHref ? "border-b-2 border-brand-orange pb-0.5" : ""}>
+                {link.label}
+              </span>
             </Link>
           ))}
         </nav>

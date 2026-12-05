@@ -23,13 +23,13 @@ export default function Button({
   audience,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink";
-  // Both variants are built for dark (Ink) backgrounds.
+    "inline-flex items-center justify-center gap-2.5 rounded px-[26px] py-[15px] text-[17px] font-semibold leading-tight transition-[background-color,box-shadow] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white";
+  // Both variants are built for the navy background.
   const variants = {
-    primary: "bg-brand-lime text-brand-ink hover:bg-white",
-    secondary: "border border-white/30 text-white hover:border-brand-lime hover:text-brand-lime",
+    primary: "bg-brand-orange text-brand-ink hover:bg-[#ff7240]",
+    secondary:
+      "text-white shadow-[inset_0_0_0_2px_rgba(255,255,255,0.55)] hover:shadow-[inset_0_0_0_2px_#fff]",
   };
-  const styles = variants[variant];
 
   function handleClick() {
     if (gtmEvent) sendGTMEvent({ event: gtmEvent });
@@ -39,7 +39,7 @@ export default function Button({
   return (
     <Link
       href={href}
-      className={`${base} ${styles} ${className}`}
+      className={`${base} ${variants[variant]} ${className}`}
       onClick={gtmEvent || audience ? handleClick : undefined}
     >
       {children}

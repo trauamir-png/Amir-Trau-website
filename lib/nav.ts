@@ -1,11 +1,13 @@
 export const navLinks = [
-  { href: "/", label: "בית" },
   { href: "/#services", label: "שירותים" },
   { href: "/#why", label: "למה אני" },
   { href: "/#work", label: "דוגמאות עבודה" },
   { href: "/#process", label: "איך זה עובד" },
-  { href: "/#contact", label: "צור קשר" },
+  { href: "/#contact", label: "בואו נדבר" },
 ];
+
+// The last link is the call to action and gets the orange underline.
+export const ctaHref = "/#contact";
 
 // The work link is shown only when public/images/work has images.
 export function visibleNavLinks(showWork: boolean) {

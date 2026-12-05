@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <section className="py-20">
-      <Container className="mx-auto max-w-3xl">
-        <h1 className="text-4xl font-extrabold md:text-5xl">תקנון האתר</h1>
+      <Container className="max-w-3xl!">
+        <h1 className="font-heading text-[40px] leading-tight md:text-[56px]">תקנון האתר</h1>
         <p className="mt-4 text-brand-muted">תקנון ותנאי שימוש באתר — Amir Trau</p>
 
-        <div className="mt-8 flex flex-col gap-6 text-lg leading-relaxed text-brand-ink">
+        <div className="mt-8 flex flex-col gap-6 text-lg leading-relaxed">
           <div>
-            <h2 className="text-xl font-bold">1. כללי</h2>
+            <h2 className="font-heading text-2xl">1. כללי</h2>
             <ul className="mt-3 flex flex-col gap-2 list-disc pr-5">
               <li>
                 אתר זה (להלן: &quot;האתר&quot;) הינו אתר תדמיתי בבעלות אמיר
@@ -37,7 +37,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">2. קניין רוחני</h2>
+            <h2 className="font-heading text-2xl">2. קניין רוחני</h2>
             <ul className="mt-3 flex flex-col gap-2 list-disc pr-5">
               <li>
                 כל זכויות הקניין הרוחני באתר, לרבות עיצוב האתר, קוד המקור,
@@ -53,7 +53,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">3. השירותים באתר והגבלת אחריות</h2>
+            <h2 className="font-heading text-2xl">3. השירותים באתר והגבלת אחריות</h2>
             <ul className="mt-3 flex flex-col gap-2 list-disc pr-5">
               <li>
                 האתר נועד לספק מידע אודות השירותים, להציג תיק עבודות ולאפשר
@@ -76,7 +76,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">4. מסירת פרטים ופרטיות</h2>
+            <h2 className="font-heading text-2xl">4. מסירת פרטים ופרטיות</h2>
             <ul className="mt-3 flex flex-col gap-2 list-disc pr-5">
               <li>
                 בעת השארת פרטים בטופס יצירת הקשר באתר (שם, טלפון, דוא&quot;ל),
@@ -89,7 +89,7 @@ export default function TermsPage() {
               <li>
                 בעל האתר מתחייב שלא להעביר את פרטי המשתמשים לצדדים שלישיים,
                 למעט במקרים המחויבים על פי חוק. לפרטים נוספים ראו את{" "}
-                <a href="/privacy" className="font-bold text-brand-green-text hover:underline">
+                <a href="/privacy" className="font-semibold text-brand-orange-text underline-offset-2 hover:underline">
                   מדיניות הפרטיות
                 </a>
                 .
@@ -103,7 +103,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">5. קישורים חיצוניים</h2>
+            <h2 className="font-heading text-2xl">5. קישורים חיצוניים</h2>
             <p className="mt-3">
               באתר עשויים להופיע קישורים לאתרים חיצוניים (כגון רשתות חברתיות
               או אתרי לקוחות). בעל האתר אינו אחראי לתוכן, למדיניות הפרטיות או
@@ -112,7 +112,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">6. נגישות</h2>
+            <h2 className="font-heading text-2xl">6. נגישות</h2>
             <p className="mt-3">
               בעל האתר רואה חשיבות רבה בהנגשת האתר לכלל האוכלוסייה, בהתאם
               להוראות החוק. אם נתקלתם בבעיית נגישות, אתם מוזמנים לפנות אלינו
@@ -121,7 +121,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">7. סמכות שיפוט</h2>
+            <h2 className="font-heading text-2xl">7. סמכות שיפוט</h2>
             <p className="mt-3">
               על תקנון זה ועל השימוש באתר יחולו אך ורק דיני מדינת ישראל.
               סמכות השיפוט הבלעדית בכל עניין הקשור לאתר זה נתונה לבתי המשפט
@@ -130,15 +130,15 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold">8. יצירת קשר</h2>
+            <h2 className="font-heading text-2xl">8. יצירת קשר</h2>
             <p className="mt-3">
               בכל שאלה הנוגעת לתקנון זה או לשימוש באתר, ניתן לפנות אלינו
               בדוא&quot;ל{" "}
-              <a href={`mailto:${contactInfo.email}`} className="font-bold text-brand-green-text hover:underline">
+              <a href={`mailto:${contactInfo.email}`} className="font-semibold text-brand-orange-text underline-offset-2 hover:underline">
                 {contactInfo.email}
               </a>{" "}
               או בטלפון{" "}
-              <a href={contactInfo.phoneHref} className="font-bold text-brand-green-text hover:underline">
+              <a href={contactInfo.phoneHref} className="font-semibold text-brand-orange-text underline-offset-2 hover:underline">
                 {contactInfo.phone}
               </a>
               .

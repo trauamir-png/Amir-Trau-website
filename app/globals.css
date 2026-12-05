@@ -1,50 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0b0f1a;
   /* AMIR TRAU brand — see brand-kit/brand-guide.pdf */
-  --brand-ink: #0b0f1a; /* base */
-  --brand-lime: #c8ff00; /* accent on dark only, never text on white */
-  --brand-green: #6fa800; /* accent graphics on light: bars, borders, icons (focus rings use green-text) */
-  --brand-green-text: #4e7a00; /* green text and links on light */
-  --brand-mist: #b9c0cc; /* secondary text on dark */
-  --brand-muted: #4b5263; /* secondary text on light */
-  --brand-surface: #f3f4f6; /* alternating light section background */
+  --brand-navy: #14234b; /* header, hero, values, contact, footer */
+  --brand-orange: #ff5b1f; /* buttons and the hero stripe only */
+  --brand-orange-text: #c43e0a; /* orange text and links on light backgrounds */
+  --brand-concrete: #e9eaec; /* secondary background */
+  --brand-ink: #0f1830; /* body text */
+  --brand-mist: #aeb8d0; /* secondary text on dark */
+  --brand-muted: #4b5574; /* secondary text on light */
+  --brand-muted-strong: #3a4566; /* supporting paragraph on concrete */
+  --brand-field: #c9cedb; /* form field border */
+  --brand-line: rgba(15, 24, 48, 0.14); /* list dividers on light */
   --brand-error: #c62828; /* form error message only */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-text: var(--brand-orange-text);
+  --color-brand-concrete: var(--brand-concrete);
   --color-brand-ink: var(--brand-ink);
-  --color-brand-lime: var(--brand-lime);
-  --color-brand-green: var(--brand-green);
-  --color-brand-green-text: var(--brand-green-text);
   --color-brand-mist: var(--brand-mist);
   --color-brand-muted: var(--brand-muted);
-  --color-brand-surface: var(--brand-surface);
+  --color-brand-muted-strong: var(--brand-muted-strong);
+  --color-brand-field: var(--brand-field);
+  --color-brand-line: var(--brand-line);
   --color-brand-error: var(--brand-error);
-  --font-sans: var(--font-heebo);
-  /* Barlow Condensed for standalone English and numbers; Hebrew falls back to Heebo. */
-  --font-display: var(--font-barlow), var(--font-heebo);
+  --font-sans: var(--font-plex), sans-serif;
+  /* Secular One for headings. */
+  --font-heading: var(--font-secular), var(--font-plex), sans-serif;
+  /* Barlow Condensed for the logo text and numbers. */
+  --font-display: var(--font-barlow), var(--font-plex), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #fff;
+  color: var(--brand-ink);
+  font-size: 17px;
+  line-height: 1.65;
 }
 
-@keyframes gentle-bounce {
-  0%,
-  100% {
-    transform: translate(-50%, 0);
-  }
-  50% {
-    transform: translate(-50%, -6px);
+/* Secular One has a single weight: never synthesize bold. */
+.font-heading {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Hero: diagonal orange stripes behind the cut-out photo. */
+.hero-stripe,
+.hero-stripe-thin {
+  transform: translateX(-50%) skewX(-12deg);
+  transform-origin: bottom;
+}
+
+/* The only motion on the page: the main stripe grows in on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stripe {
+    animation: hero-stripe-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
 
-.btn-float {
-  animation: gentle-bounce 1.8s ease-in-out infinite;
+@keyframes hero-stripe-in {
+  from {
+    transform: translateX(-50%) skewX(-12deg) scaleY(0);
+  }
+}
+
+/* The photo fades out at its left edge. */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14%);
+  mask-image: linear-gradient(to left, transparent 0, #000 14%);
 }

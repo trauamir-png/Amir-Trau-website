@@ -39,7 +39,7 @@ export default function WorkGallery({ images }: { images: string[] }) {
             type="button"
             onClick={() => setOpenIndex(i)}
             aria-label={`הגדלת עבודה ${i + 1}`}
-            className="group relative aspect-square overflow-hidden rounded-2xl bg-brand-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-text"
+            className="group relative aspect-square overflow-hidden rounded bg-brand-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
           >
             <Image
               src={src}
@@ -53,8 +53,8 @@ export default function WorkGallery({ images }: { images: string[] }) {
 
         {/*
           כרטיס E.Z Academy: מוסתר. כדי להפעיל, להסיר את סימני ההערה.
-          <div className="flex aspect-square flex-col items-center justify-center rounded-2xl bg-brand-ink p-6 text-center text-white shadow-sm">
-            <span className="text-lg font-bold md:text-xl">E.Z Academy – ניהול הדיגיטל של האקדמיה</span>
+          <div className="flex aspect-square flex-col items-center justify-center rounded bg-brand-navy p-6 text-center text-white">
+            <span className="text-lg font-semibold md:text-xl">E.Z Academy – ניהול הדיגיטל של האקדמיה</span>
           </div>
         */}
       </div>
