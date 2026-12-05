@@ -86,7 +86,7 @@ export default function ContactForm() {
           name="name"
           type="text"
           required
-          className="w-full rounded-xl border border-black/10 px-4 py-3 outline-none focus:border-brand-teal"
+          className="w-full rounded-xl border border-brand-ink/15 px-4 py-3 outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/30"
         />
       </div>
 
@@ -100,7 +100,7 @@ export default function ContactForm() {
             name="phone"
             type="tel"
             required
-            className="w-full rounded-xl border border-black/10 px-4 py-3 outline-none focus:border-brand-teal"
+            className="w-full rounded-xl border border-brand-ink/15 px-4 py-3 outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/30"
           />
         </div>
         <div>
@@ -111,7 +111,7 @@ export default function ContactForm() {
             id="email"
             name="email"
             type="email"
-            className="w-full rounded-xl border border-black/10 px-4 py-3 outline-none focus:border-brand-teal"
+            className="w-full rounded-xl border border-brand-ink/15 px-4 py-3 outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/30"
           />
         </div>
       </div>
@@ -126,7 +126,7 @@ export default function ContactForm() {
           required
           value={audience}
           onChange={(e) => setAudience(e.target.value)}
-          className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-brand-teal"
+          className="w-full rounded-xl border border-brand-ink/15 bg-white px-4 py-3 outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/30"
         >
           <option value="" disabled>
             בחרו אפשרות
@@ -147,20 +147,20 @@ export default function ContactForm() {
           id="message"
           name="message"
           rows={4}
-          className="w-full rounded-xl border border-black/10 px-4 py-3 outline-none focus:border-brand-teal"
+          className="w-full rounded-xl border border-brand-ink/15 px-4 py-3 outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/30"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-teal disabled:opacity-60"
+        className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-lime px-7 py-3 text-base font-semibold text-brand-ink transition-colors hover:bg-brand-ink hover:text-brand-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {status === "sending" ? "שולח..." : "אמיר תחזור אלי"}
       </button>
 
       {status === "error" && (
-        <p className="text-sm text-brand-pink">
+        <p className="text-sm text-brand-error">
           משהו השתבש בשליחה. אפשר ליצור קשר ישירות בטלפון או בוואטסאפ.
         </p>
       )}

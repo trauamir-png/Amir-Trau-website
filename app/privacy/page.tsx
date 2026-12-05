@@ -99,11 +99,11 @@ export default function PrivacyPage() {
             <p className="mt-3">
               בהתאם לחוק, כל אדם זכאי לעיין במידע שנאסף עליו, ולבקש את תיקונו
               או מחיקתו. למימוש זכויותיך, ניתן לפנות אלינו בדוא&quot;ל{" "}
-              <a href={`mailto:${contactInfo.email}`} className="font-semibold hover:text-brand-teal">
+              <a href={`mailto:${contactInfo.email}`} className="font-semibold text-brand-green-text hover:underline">
                 {contactInfo.email}
               </a>{" "}
               או בטלפון{" "}
-              <a href={contactInfo.phoneHref} className="font-semibold hover:text-brand-teal">
+              <a href={contactInfo.phoneHref} className="font-semibold text-brand-green-text hover:underline">
                 {contactInfo.phone}
               </a>
               .

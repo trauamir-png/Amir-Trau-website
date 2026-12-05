@@ -7,7 +7,7 @@ import { AUDIENCE_EVENT, type Audience } from "@/lib/nav";
 type ButtonProps = {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary";
   className?: string;
   gtmEvent?: string;
   /** Preselects this option in the contact form's "מי אתם?" field. */
@@ -23,11 +23,11 @@ export default function Button({
   audience,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-colors";
+    "inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink";
+  // Both variants are built for dark (Ink) backgrounds.
   const variants = {
-    primary: "bg-brand-ink text-white hover:bg-brand-teal",
-    secondary: "border border-brand-ink/20 text-brand-ink hover:border-brand-ink",
-    light: "bg-white text-brand-ink hover:bg-brand-yellow",
+    primary: "bg-brand-lime text-brand-ink hover:bg-white",
+    secondary: "border border-white/30 text-white hover:border-brand-lime hover:text-brand-lime",
   };
   const styles = variants[variant];
 

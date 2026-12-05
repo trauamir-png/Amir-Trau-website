@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Heebo, Barlow_Condensed } from "next/font/google";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
@@ -14,11 +14,23 @@ const pulseOsUrl = process.env.NEXT_PUBLIC_PULSEOS_URL;
 // PulseOS site key for amirtrau.co.il (public identifier, not a secret — safe to embed in the tracker snippet).
 const PULSEOS_SITE_KEY = "e2ab0420706c6f25f49b8decc2940b3f";
 
-const heebo = localFont({
-  src: "./fonts/Heebo-VariableFont_wght.ttf",
+const heebo = Heebo({
+  subsets: ["hebrew", "latin"],
+  weight: ["400", "500", "800"],
   variable: "--font-heebo",
   display: "swap",
 });
+
+const barlow = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0B0F1A",
+};
 
 const siteTitle = "AMIR TRAU | שיווק, מדיה וגרפיקה לעולם הספורט";
 const siteDescription =
@@ -63,7 +75,7 @@ export default function RootLayout({
   const showWork = getWorkImages().length > 0;
 
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} h-full`}>
+    <html lang="he" dir="rtl" className={`${heebo.variable} ${barlow.variable} h-full`}>
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       {pulseOsUrl && (
         <Script

@@ -39,7 +39,7 @@ export default function WorkGallery({ images }: { images: string[] }) {
             type="button"
             onClick={() => setOpenIndex(i)}
             aria-label={`הגדלת עבודה ${i + 1}`}
-            className="group relative aspect-square overflow-hidden rounded-2xl bg-brand-surface shadow-sm"
+            className="group relative aspect-square overflow-hidden rounded-2xl bg-brand-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
           >
             <Image
               src={src}
