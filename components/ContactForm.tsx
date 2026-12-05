@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { AUDIENCE_EVENT, type Audience } from "@/lib/nav";
 
 type Status = "idle" | "sending" | "sent" | "error";
+
+// The submitted value is the Hebrew label, so it reads clearly in the Formspree email.
+const audienceOptions: Record<Audience, string> = {
+  pro: "איש מקצוע בספורט",
+  club: "מועדון או קבוצה",
+};
 
 const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
 
@@ -15,6 +22,17 @@ declare global {
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [audience, setAudience] = useState("");
+
+  // Hero buttons ("אני איש מקצוע" / "אני מועדון או קבוצה") preselect the matching option.
+  useEffect(() => {
+    function onSelect(e: Event) {
+      const value = (e as CustomEvent<Audience>).detail;
+      if (value in audienceOptions) setAudience(audienceOptions[value]);
+    }
+    window.addEventListener(AUDIENCE_EVENT, onSelect);
+    return () => window.removeEventListener(AUDIENCE_EVENT, onSelect);
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,6 +59,7 @@ export default function ContactForm() {
       sendGTMEvent({ event: "form_submit", form_name: "contact" });
       window.pulse?.track("contact_form_submit");
       form.reset();
+      setAudience("");
     } catch {
       setStatus("error");
     }
@@ -50,7 +69,7 @@ export default function ContactForm() {
     return (
       <div className="rounded-2xl bg-brand-surface p-8 text-center">
         <p className="text-lg font-semibold text-brand-ink">
-          קיבלתי. אחזור אליך בהקדם.
+          קיבלתי. אחזור אליכם בהקדם.
         </p>
       </div>
     );
@@ -98,26 +117,31 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="service" className="mb-1 block text-sm font-medium text-brand-ink">
-          באיזה תחום מתעניינים?
+        <label htmlFor="audience" className="mb-1 block text-sm font-medium text-brand-ink">
+          מי אתם?
         </label>
         <select
-          id="service"
-          name="service"
+          id="audience"
+          name="audience"
+          required
+          value={audience}
+          onChange={(e) => setAudience(e.target.value)}
           className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-brand-teal"
         >
-          <option value="websites">בניית אתרים ודפי נחיתה</option>
-          <option value="marketing">שיווק דיגיטלי</option>
-          <option value="branding">עיצוב ומיתוג</option>
-          <option value="management">ניהול ותחזוקת אתרים</option>
-          <option value="ai-content">תוכן וקריאייטיב מבוסס AI</option>
-          <option value="other">אחר / לא בטוח</option>
+          <option value="" disabled>
+            בחרו אפשרות
+          </option>
+          {Object.values(audienceOptions).map((label) => (
+            <option key={label} value={label}>
+              {label}
+            </option>
+          ))}
         </select>
       </div>
 
       <div>
         <label htmlFor="message" className="mb-1 block text-sm font-medium text-brand-ink">
-          ספרו קצת על העסק והצורך
+          ספרו קצת עליכם ומה אתם צריכים
         </label>
         <textarea
           id="message"
@@ -137,7 +161,7 @@ export default function ContactForm() {
 
       {status === "error" && (
         <p className="text-sm text-brand-pink">
-          משהו השתבש בשליחה — אפשר גם ליצור קשר ישירות בטלפון או בוואטסאפ למטה.
+          משהו השתבש בשליחה. אפשר ליצור קשר ישירות בטלפון או בוואטסאפ.
         </p>
       )}
     </form>

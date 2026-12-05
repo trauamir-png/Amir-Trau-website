@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import WhatsAppFloatButton from "@/components/WhatsAppFloatButton";
+import { getWorkImages } from "@/lib/work";
 
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 const pulseOsUrl = process.env.NEXT_PUBLIC_PULSEOS_URL;
@@ -19,29 +20,37 @@ const heebo = localFont({
   display: "swap",
 });
 
+const siteTitle = "AMIR TRAU | שיווק, מדיה וגרפיקה לעולם הספורט";
+const siteDescription =
+  "שיווק דיגיטלי, ניהול סושיאל, מיתוג וגרפיקה לאנשי מקצוע בספורט ולמועדונים, מנוער ועד בוגרים.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://amirtrau.co.il"),
   title: {
-    default: "AMIR TRAU | בניית אתרים, שיווק דיגיטלי ומיתוג",
+    default: siteTitle,
     template: "%s | AMIR TRAU",
   },
-  description:
-    "סטודיו לשיווק דיגיטלי ובניית אתרים לעסקים קטנים ובינוניים. אתרים, דפי נחיתה, מיתוג ושיווק דיגיטלי תחת קורת גג אחת.",
+  description: siteDescription,
   openGraph: {
     type: "website",
     locale: "he_IL",
     siteName: "AMIR TRAU",
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "אמיר טראו — סטודיו לבניית אתרים, שיווק דיגיטלי ומיתוג",
+        alt: "אמיר טראו — שיווק, מדיה וגרפיקה לעולם הספורט",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/og-image.jpg"],
   },
 };
@@ -51,6 +60,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const showWork = getWorkImages().length > 0;
+
   return (
     <html lang="he" dir="rtl" className={`${heebo.variable} h-full`}>
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
@@ -72,9 +83,9 @@ export default function RootLayout({
             />
           </noscript>
         )}
-        <Header />
+        <Header showWork={showWork} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer showWork={showWork} />
         <CookieBanner />
         <WhatsAppFloatButton />
       </body>

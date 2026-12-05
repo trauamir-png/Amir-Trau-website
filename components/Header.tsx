@@ -4,10 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { navLinks } from "@/lib/nav";
+import { visibleNavLinks } from "@/lib/nav";
 
-export default function Header() {
+export default function Header({ showWork }: { showWork: boolean }) {
   const pathname = usePathname();
+  const navLinks = visibleNavLinks(showWork);
   const [open, setOpen] = useState(false);
 
   return (

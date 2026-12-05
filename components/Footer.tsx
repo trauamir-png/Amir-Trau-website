@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "./Container";
 import TrackedLink from "./TrackedLink";
-import { navLinks, contactInfo } from "@/lib/nav";
+import { visibleNavLinks, contactInfo, highClipInstagram } from "@/lib/nav";
 
-export default function Footer() {
+export default function Footer({ showWork }: { showWork: boolean }) {
+  const navLinks = visibleNavLinks(showWork);
   return (
     <footer className="mt-24 border-t border-black/5 bg-brand-surface">
       <Container className="flex flex-col items-center gap-10 py-14 text-center md:flex-row md:items-start md:justify-between md:text-right">
@@ -17,8 +18,18 @@ export default function Footer() {
             className="h-32 w-auto md:h-36"
           />
           <p className="max-w-xs text-sm text-brand-muted">
-            נראות מקצועית, יותר פניות ויותר לקוחות — אתר, מיתוג ושיווק דיגיטלי
-            תחת קורת גג אחת.
+            שיווק, מדיה וגרפיקה לעולם הספורט
+          </p>
+          <p className="max-w-xs text-xs text-brand-muted">
+            לקליפים ולצילום משחקים:{" "}
+            <a
+              href={highClipInstagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold hover:text-brand-teal"
+            >
+              HighClip Sports
+            </a>
           </p>
         </div>
 
