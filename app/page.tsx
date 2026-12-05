@@ -118,6 +118,7 @@ export default function HomePage() {
           <Container>
             <h2 className="font-heading text-[36px] md:text-[44px]">דוגמאות עבודה</h2>
             <p className="mt-2 text-brand-muted">מבחר גרפיקות ועיצובים לעולם הספורט</p>
+            <p className="mt-1 text-sm text-brand-muted">עבודות קונספט לדוגמה</p>
             <WorkGallery images={workImages} />
           </Container>
         </section>
