@@ -99,15 +99,15 @@ export default function HomePage() {
 
       {/* 4. למה אני: המשפט הגדול הוא כותרת הסקשן */}
       <section id="why" className="bg-brand-concrete py-[72px] md:py-[110px]">
-        <Container className="grid gap-6 md:grid-cols-[1.25fr_0.75fr] md:items-end md:gap-[72px]">
+        <Container className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] xl:items-end xl:gap-[72px]">
           <h2 className="font-heading max-w-[17ch] text-[34px] leading-[1.12] md:text-[50px]">
             אני חי את המגרשים מבפנים, ומביא אליהם רמה של מותגים גדולים.
           </h2>
-          <p className="max-w-[42ch] text-lg text-brand-muted-strong">
-            אחרי שנים בניהול איקומרס ושיווק דיגיטלי במותגים כמו{" "}
-            <span className="whitespace-nowrap">GANT ו-SABON</span>, אני מביא את אותה רמה מקצועית
-            לעולם הספורט. אני גם חי את המגרשים מבפנים, כאבא לשוער, ולכן אני יודע מה שחקנים, מאמנים
-            ומועדונים באמת צריכים.
+          <p className="max-w-[48ch] text-lg text-brand-muted-strong">
+            ספורט הוא לא תחום שלמדתי, הוא הדרך שבה גדלתי. שיחקתי כדורסל שנים, ביליתי את החיים במגרשים
+            וביציעים, והיום אני עומד ליד הקווים כאבא לשוער. במקביל ניהלתי איקומרס ושיווק דיגיטלי במותגים
+            כמו <span className="whitespace-nowrap">GANT ו-SABON</span>. את שני העולמות האלה אני מחבר
+            בשבילכם: הבנה אמיתית של מה שקורה על המגרש, ורמה מקצועית של מותגים גדולים.
           </p>
         </Container>
       </section>
