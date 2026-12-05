@@ -39,7 +39,7 @@ export default function CookieBanner() {
         <p className="text-sm text-brand-mist">
           האתר משתמש בקבצי עוגיות (cookies) כדי לשפר את חוויית הגלישה ולנתח
           שימוש באתר. לפרטים נוספים ראו את{" "}
-          <Link href="/privacy" className="font-semibold text-white hover:text-brand-lime">
+          <Link href="/privacy" className="font-bold text-white hover:text-brand-lime">
             מדיניות הפרטיות
           </Link>
           .
@@ -48,14 +48,14 @@ export default function CookieBanner() {
           <button
             type="button"
             onClick={() => setConsent("declined")}
-            className="rounded-full border border-white/25 px-5 py-2 text-sm font-semibold text-white hover:border-brand-lime"
+            className="rounded-full border border-white/25 px-5 py-2 text-sm font-bold text-white hover:border-brand-lime"
           >
             דוחה
           </button>
           <button
             type="button"
             onClick={() => setConsent("accepted")}
-            className="rounded-full bg-brand-lime px-5 py-2 text-sm font-semibold text-brand-ink hover:bg-white"
+            className="rounded-full bg-brand-lime px-5 py-2 text-sm font-bold text-brand-ink hover:bg-white"
           >
             מסכים
           </button>

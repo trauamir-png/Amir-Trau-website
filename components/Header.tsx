@@ -15,7 +15,6 @@ export default function Header({ showWork }: { showWork: boolean }) {
     <header className="border-b border-white/10 bg-brand-ink text-white">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-          {/* Mobile: no tagline (unreadable at this size). Desktop: full logo with tagline. */}
           <Image
             src="/brand/logo-horizontal-no-tagline-for-dark-bg.svg"
             alt="AMIR TRAU"
@@ -23,16 +22,7 @@ export default function Header({ showWork }: { showWork: boolean }) {
             height={184}
             priority
             unoptimized
-            className="h-14 w-auto md:hidden"
-          />
-          <Image
-            src="/brand/logo-horizontal-for-dark-bg.svg"
-            alt="AMIR TRAU"
-            width={661}
-            height={184}
-            priority
-            unoptimized
-            className="hidden h-24 w-auto md:block"
+            className="h-14 w-auto md:h-20"
           />
         </Link>
 

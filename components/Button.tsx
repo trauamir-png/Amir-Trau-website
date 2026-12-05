@@ -23,7 +23,7 @@ export default function Button({
   audience,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink";
+    "inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink";
   // Both variants are built for dark (Ink) backgrounds.
   const variants = {
     primary: "bg-brand-lime text-brand-ink hover:bg-white",

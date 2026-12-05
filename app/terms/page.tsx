@@ -89,7 +89,7 @@ export default function TermsPage() {
               <li>
                 בעל האתר מתחייב שלא להעביר את פרטי המשתמשים לצדדים שלישיים,
                 למעט במקרים המחויבים על פי חוק. לפרטים נוספים ראו את{" "}
-                <a href="/privacy" className="font-semibold text-brand-green-text hover:underline">
+                <a href="/privacy" className="font-bold text-brand-green-text hover:underline">
                   מדיניות הפרטיות
                 </a>
                 .
@@ -134,11 +134,11 @@ export default function TermsPage() {
             <p className="mt-3">
               בכל שאלה הנוגעת לתקנון זה או לשימוש באתר, ניתן לפנות אלינו
               בדוא&quot;ל{" "}
-              <a href={`mailto:${contactInfo.email}`} className="font-semibold text-brand-green-text hover:underline">
+              <a href={`mailto:${contactInfo.email}`} className="font-bold text-brand-green-text hover:underline">
                 {contactInfo.email}
               </a>{" "}
               או בטלפון{" "}
-              <a href={contactInfo.phoneHref} className="font-semibold text-brand-green-text hover:underline">
+              <a href={contactInfo.phoneHref} className="font-bold text-brand-green-text hover:underline">
                 {contactInfo.phone}
               </a>
               .

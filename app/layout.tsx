@@ -16,7 +16,7 @@ const PULSEOS_SITE_KEY = "e2ab0420706c6f25f49b8decc2940b3f";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "800"],
+  weight: ["400", "500", "700", "800"],
   variable: "--font-heebo",
   display: "swap",
 });

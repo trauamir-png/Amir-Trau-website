@@ -11,12 +11,12 @@ export default function Footer({ showWork }: { showWork: boolean }) {
       <Container className="flex flex-col items-center gap-10 py-14 text-center md:flex-row md:items-start md:justify-between md:text-right">
         <div className="flex flex-col gap-4">
           <Image
-            src="/brand/logo-horizontal-for-dark-bg.svg"
+            src="/brand/logo-horizontal-no-tagline-for-dark-bg.svg"
             alt="AMIR TRAU"
             width={661}
             height={184}
             unoptimized
-            className="mx-auto h-28 w-auto md:mx-0 md:h-32"
+            className="mx-auto h-24 w-auto md:mx-0 md:h-28"
           />
           <p className="max-w-xs text-sm text-brand-mist">
             שיווק, מדיה וגרפיקה לעולם הספורט
@@ -35,7 +35,7 @@ export default function Footer({ showWork }: { showWork: boolean }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-white">ניווט</span>
+          <span className="text-sm font-bold text-white">ניווט</span>
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -48,7 +48,7 @@ export default function Footer({ showWork }: { showWork: boolean }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-white">יצירת קשר</span>
+          <span className="text-sm font-bold text-white">יצירת קשר</span>
           <a href={contactInfo.phoneHref} className="text-sm text-brand-mist hover:text-brand-lime">
             {contactInfo.phone}
           </a>

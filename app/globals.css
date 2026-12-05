@@ -6,7 +6,7 @@
   /* AMIR TRAU brand — see brand-kit/brand-guide.pdf */
   --brand-ink: #0b0f1a; /* base */
   --brand-lime: #c8ff00; /* accent on dark only, never text on white */
-  --brand-green: #6fa800; /* accent graphics on light: bars, borders, focus, icons */
+  --brand-green: #6fa800; /* accent graphics on light: bars, borders, icons (focus rings use green-text) */
   --brand-green-text: #4e7a00; /* green text and links on light */
   --brand-mist: #b9c0cc; /* secondary text on dark */
   --brand-muted: #4b5263; /* secondary text on light */
