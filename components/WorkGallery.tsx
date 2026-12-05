@@ -14,7 +14,25 @@ const LAYOUTS = [
   { cols: 4, className: "hidden lg:flex", sizes: "(min-width: 1180px) 270px, 25vw" },
 ];
 
+// Desktop (4 columns): a fixed split, chosen as the most even one possible for these 12
+// graphics (columns end within 75px of each other at 1440px). Columns run right to left.
+// If the files change, the greedy fill above takes over.
+const DESKTOP_COLUMNS = [
+  ["01-mvp.jpg", "05-thank-you.jpg", "09-derby-day.jpg"],
+  ["02-player-of-the-match.jpg", "06-player-stats.jpg", "08-matchday-europe.jpg"],
+  ["03-matchday-goalkeeper.jpg", "07-matchday-stadium.jpg", "12-matchday.jpg"],
+  ["04-full-time.jpg", "10-starting-xi.jpg", "11-coach-announcement.jpg"],
+];
+
 function toColumns(images: WorkImage[], count: number) {
+  if (count === 4) {
+    const index = new Map(images.map((image, i) => [image.src.split("/").pop(), i]));
+    const fixed = DESKTOP_COLUMNS.map((column) => column.map((file) => index.get(file)));
+    const used = fixed.flat();
+    if (used.length === images.length && used.every((i) => i !== undefined)) {
+      return fixed as number[][];
+    }
+  }
   const columns: number[][] = Array.from({ length: count }, () => []);
   const heights = new Array<number>(count).fill(0);
   images.forEach((image, i) => {
