@@ -13,14 +13,13 @@ export default function Footer() {
           aria-label="AMIR TRAU"
           className="rounded focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          {/* 50px renders the mark at 28px tall, as in the design. */}
           <Image
-            src="/brand/logo-horizontal-no-tagline-for-dark-bg.svg"
+            src="/brand/logo-horizontal-web-for-dark-bg.svg"
             alt="AMIR TRAU"
-            width={661}
-            height={184}
+            width={675}
+            height={166}
             unoptimized
-            className="h-[50px] w-auto"
+            className="h-16 w-auto"
           />
         </Link>
 

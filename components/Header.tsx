@@ -11,22 +11,21 @@ export default function Header({ showWork }: { showWork: boolean }) {
 
   return (
     <header className="bg-brand-navy text-white">
-      <div className="mx-auto flex h-[68px] w-full max-w-[1180px] items-center justify-between px-5 md:h-[84px] md:px-8">
+      <div className="mx-auto flex h-[92px] w-full max-w-[1180px] items-center justify-between px-5 md:h-[104px] md:px-8">
         <Link
           href="/"
           aria-label="AMIR TRAU"
           className="flex items-center rounded focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
           onClick={() => setOpen(false)}
         >
-          {/* The SVG has built-in padding: 54px/72px renders the mark at 30px/40px tall. */}
           <Image
-            src="/brand/logo-horizontal-no-tagline-for-dark-bg.svg"
+            src="/brand/logo-horizontal-web-for-dark-bg.svg"
             alt="AMIR TRAU"
-            width={661}
-            height={184}
+            width={675}
+            height={166}
             priority
             unoptimized
-            className="h-[54px] w-auto md:h-[72px]"
+            className="h-16 w-auto md:h-20"
           />
         </Link>
 
