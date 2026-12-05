@@ -1,7 +1,7 @@
 export const navLinks = [
   { href: "/#services", label: "שירותים" },
+  { href: "/work", label: "עבודות" },
   { href: "/#why", label: "למה אני" },
-  { href: "/#work", label: "דוגמאות עבודה" },
   { href: "/#process", label: "איך זה עובד" },
   { href: "/#contact", label: "בואו נדבר" },
 ];
@@ -11,7 +11,7 @@ export const ctaHref = "/#contact";
 
 // The work link is shown only when public/images/work has images.
 export function visibleNavLinks(showWork: boolean) {
-  return showWork ? navLinks : navLinks.filter((link) => link.href !== "/#work");
+  return showWork ? navLinks : navLinks.filter((link) => link.href !== "/work");
 }
 
 export const contactInfo = {

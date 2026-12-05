@@ -8,33 +8,55 @@ import type { WorkImage } from "@/lib/work";
 // so the reading order stays row-like and the columns end at about the same height.
 // The column count changes by breakpoint, so each count is its own layout; the hidden ones
 // are display:none and their lazy images are never fetched.
-const LAYOUTS = [
-  { cols: 2, className: "flex md:hidden", sizes: "50vw" },
-  { cols: 3, className: "hidden md:flex lg:hidden", sizes: "33vw" },
-  { cols: 4, className: "hidden lg:flex", sizes: "(min-width: 1180px) 270px, 25vw" },
-];
+// A layout may carry a fixed split (files per column, right to left), chosen as the most even
+// one for the current graphics. If the files change, the greedy fill takes over.
+type Layout = { cols: number; className: string; sizes: string; fixed?: string[][] };
 
-// Desktop (4 columns): a fixed split, chosen as the most even one possible for these 12
-// graphics (columns end within 75px of each other at 1440px). Columns run right to left.
-// If the files change, the greedy fill above takes over.
-const DESKTOP_COLUMNS = [
-  ["01-mvp.jpg", "05-thank-you.jpg", "09-derby-day.jpg"],
-  ["02-player-of-the-match.jpg", "06-player-stats.jpg", "08-matchday-europe.jpg"],
-  ["03-matchday-goalkeeper.jpg", "07-matchday-stadium.jpg", "12-matchday.jpg"],
-  ["04-full-time.jpg", "10-starting-xi.jpg", "11-coach-announcement.jpg"],
-];
+const VARIANTS: Record<"full" | "preview", Layout[]> = {
+  // /work: all graphics, 2/3/4 columns. Desktop columns end within 75px of each other at 1440px.
+  full: [
+    { cols: 2, className: "flex md:hidden", sizes: "50vw" },
+    { cols: 3, className: "hidden md:flex lg:hidden", sizes: "33vw" },
+    {
+      cols: 4,
+      className: "hidden lg:flex",
+      sizes: "(min-width: 1180px) 270px, 25vw",
+      fixed: [
+        ["01-mvp.jpg", "05-thank-you.jpg", "09-derby-day.jpg"],
+        ["02-player-of-the-match.jpg", "06-player-stats.jpg", "08-matchday-europe.jpg"],
+        ["03-matchday-goalkeeper.jpg", "07-matchday-stadium.jpg", "12-matchday.jpg"],
+        ["04-full-time.jpg", "10-starting-xi.jpg", "11-coach-announcement.jpg"],
+      ],
+    },
+  ],
+  // Home page: the first six, 2 columns on mobile and 3 from tablet up. The tall goalkeeper
+  // graphic is paired with the shortest one; no split of these six ends closer.
+  preview: [
+    { cols: 2, className: "flex md:hidden", sizes: "50vw" },
+    {
+      cols: 3,
+      className: "hidden md:flex",
+      sizes: "(min-width: 1180px) 364px, 33vw",
+      fixed: [
+        ["01-mvp.jpg", "04-full-time.jpg"],
+        ["02-player-of-the-match.jpg", "05-thank-you.jpg"],
+        ["03-matchday-goalkeeper.jpg", "06-player-stats.jpg"],
+      ],
+    },
+  ],
+};
 
-function toColumns(images: WorkImage[], count: number) {
-  if (count === 4) {
+function toColumns(images: WorkImage[], layout: Layout) {
+  if (layout.fixed) {
     const index = new Map(images.map((image, i) => [image.src.split("/").pop(), i]));
-    const fixed = DESKTOP_COLUMNS.map((column) => column.map((file) => index.get(file)));
+    const fixed = layout.fixed.map((column) => column.map((file) => index.get(file)));
     const used = fixed.flat();
     if (used.length === images.length && used.every((i) => i !== undefined)) {
       return fixed as number[][];
     }
   }
-  const columns: number[][] = Array.from({ length: count }, () => []);
-  const heights = new Array<number>(count).fill(0);
+  const columns: number[][] = Array.from({ length: layout.cols }, () => []);
+  const heights = new Array<number>(layout.cols).fill(0);
   images.forEach((image, i) => {
     const shortest = heights.indexOf(Math.min(...heights));
     columns[shortest].push(i);
@@ -43,7 +65,13 @@ function toColumns(images: WorkImage[], count: number) {
   return columns;
 }
 
-export default function WorkGallery({ images }: { images: WorkImage[] }) {
+export default function WorkGallery({
+  images,
+  variant = "full",
+}: {
+  images: WorkImage[];
+  variant?: "full" | "preview";
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -84,9 +112,9 @@ export default function WorkGallery({ images }: { images: WorkImage[] }) {
 
   return (
     <>
-      {LAYOUTS.map((layout) => (
+      {VARIANTS[variant].map((layout) => (
         <div key={layout.cols} className={`mt-12 gap-3 ${layout.className}`}>
-          {toColumns(images, layout.cols).map((column, c) => (
+          {toColumns(images, layout).map((column, c) => (
             <div key={c} className="flex min-w-0 flex-1 flex-col gap-3">
               {column.map((i) => (
                 <button

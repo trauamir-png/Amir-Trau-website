@@ -7,7 +7,7 @@ import ContactForm from "@/components/ContactForm";
 import TrackedLink from "@/components/TrackedLink";
 import { serviceTracks, processSteps } from "@/lib/data/services";
 import { contactInfo } from "@/lib/nav";
-import { getWorkImages } from "@/lib/work";
+import { getWorkImages, HOME_WORK_COUNT } from "@/lib/work";
 
 export default function HomePage() {
   const workImages = getWorkImages();
@@ -97,7 +97,24 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 4. למה אני: המשפט הגדול הוא כותרת הסקשן */}
+      {/* 4. דוגמאות עבודה: שש הראשונות, והשאר בעמוד /work */}
+      {showWork && (
+        <section id="work" className="border-t border-brand-line py-[72px] md:py-[110px]">
+          <Container>
+            <h2 className="font-heading text-[36px] md:text-[44px]">דוגמאות עבודה</h2>
+            <p className="mt-2 text-brand-muted">מבחר גרפיקות ועיצובים לעולם הספורט</p>
+            <p className="mt-1 text-sm text-brand-muted">עבודות קונספט לדוגמה</p>
+            <WorkGallery images={workImages.slice(0, HOME_WORK_COUNT)} variant="preview" />
+            <div className="mt-10 flex justify-center">
+              <Button href="/work" variant="outline">
+                לכל העבודות
+              </Button>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* 5. למה אני: המשפט הגדול הוא כותרת הסקשן */}
       <section id="why" className="bg-brand-concrete py-[72px] md:py-[110px]">
         <Container className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] xl:items-end xl:gap-[72px]">
           <h2 className="font-heading max-w-[17ch] text-[34px] leading-[1.12] md:text-[50px]">
@@ -112,23 +129,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 5. דוגמאות עבודה: מוצג רק כשיש תמונות ב-public/images/work */}
-      {showWork && (
-        <section id="work" className="py-[72px] md:py-[110px]">
-          <Container>
-            <h2 className="font-heading text-[36px] md:text-[44px]">דוגמאות עבודה</h2>
-            <p className="mt-2 text-brand-muted">מבחר גרפיקות ועיצובים לעולם הספורט</p>
-            <p className="mt-1 text-sm text-brand-muted">עבודות קונספט לדוגמה</p>
-            <WorkGallery images={workImages} />
-          </Container>
-        </section>
-      )}
-
       {/* 6. איך זה עובד: צעדים על קו */}
-      <section
-        id="process"
-        className={`py-[72px] md:py-[110px] ${showWork ? "border-t border-brand-line" : ""}`}
-      >
+      <section id="process" className="py-[72px] md:py-[110px]">
         <Container>
           <h2 className="font-heading mb-[34px] text-[36px] md:mb-[52px] md:text-[44px]">איך זה עובד</h2>
           <ol className="relative grid gap-[30px] before:absolute before:inset-y-0 before:right-[22px] before:w-0.5 before:bg-brand-navy md:grid-cols-4 md:gap-7 md:before:inset-x-0 md:before:top-[22px] md:before:bottom-auto md:before:h-0.5 md:before:w-auto">

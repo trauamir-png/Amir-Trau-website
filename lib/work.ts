@@ -22,6 +22,9 @@ const WORK: { file: string; alt: string; width: number; height: number }[] = [
   { file: "12-matchday.jpg", alt: "גרפיקת יום משחק", width: 1080, height: 1080 },
 ];
 
+// How many of the first graphics the home page shows; /work shows them all.
+export const HOME_WORK_COUNT = 6;
+
 // Read at build time.
 export function getWorkImages(): WorkImage[] {
   return WORK.filter(({ file }) => fs.existsSync(path.join(WORK_DIR, file))).map(
