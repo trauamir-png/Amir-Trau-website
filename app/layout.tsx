@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     template: "%s | AMIR TRAU",
   },
   description: siteDescription,
+  verification: { google: "POquWn9L2VW2IrFpyEsaP3XkDTNs55ezaQMNoZvUt7k" },
   openGraph: {
     type: "website",
     locale: "he_IL",
