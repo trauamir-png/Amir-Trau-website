@@ -67,14 +67,20 @@ export default function AccessibilityPage() {
           <div>
             <h2 className="font-heading text-2xl">3. איך האתר נבדק</h2>
             <p className="mt-3">
-              בתאריך {LAST_UPDATED} נבדקו כל עמודי האתר בתצוגת מחשב ובתצוגת
-              טלפון, בדפדפן Chrome:
+              בתאריך {LAST_UPDATED} נבדקו כל עמודי האתר בבדיקות הבאות:
             </p>
             <ul className="mt-3 flex flex-col gap-2 list-disc pr-5">
-              <li>בדיקה אוטומטית בכלי axe-core.</li>
-              <li>בדיקת נגישות אוטומטית בכלי Lighthouse של Google.</li>
+              <li>בדיקה אוטומטית בכלי axe-core, בדפדפן Chrome, בתצוגת מחשב ובתצוגת טלפון.</li>
+              <li>
+                בדיקת נגישות אוטומטית בכלי Lighthouse של Google, בדפדפן Chrome,
+                בתצוגת מחשב ובתצוגת טלפון.
+              </li>
               <li>בדיקה של ניווט במקלדת בכל העמודים.</li>
               <li>בדיקה של הגדלת תצוגה עד 200% והגדלת טקסט.</li>
+              <li>
+                בדיקה ידנית עם קורא המסך VoiceOver באייפון, בדפדפן Safari. לא
+                נמצאו בעיות.
+              </li>
             </ul>
           </div>
 
