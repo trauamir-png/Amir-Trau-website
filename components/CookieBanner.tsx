@@ -34,12 +34,15 @@ export default function CookieBanner() {
   if (consent !== null) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-brand-navy px-5 py-5 md:px-8 shadow-[0_-4px_20px_rgba(0,0,0,0.25)]">
+    <div
+      role="region"
+      aria-label="הודעת עוגיות"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-brand-navy px-5 py-5 md:px-8 shadow-[0_-4px_20px_rgba(0,0,0,0.25)]">
       <div className="mx-auto flex w-full max-w-[1180px] flex-col items-center gap-4 md:flex-row md:justify-between">
         <p className="text-sm text-brand-mist">
           האתר משתמש בקבצי עוגיות (cookies) כדי לשפר את חוויית הגלישה ולנתח
           שימוש באתר. לפרטים נוספים ראו את{" "}
-          <Link href="/privacy" className="font-semibold text-white underline-offset-2 hover:underline">
+          <Link href="/privacy" className="rounded-sm font-semibold text-white underline-offset-2 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white">
             מדיניות הפרטיות
           </Link>
           .

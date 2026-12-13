@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { contactInfo, highClipInstagram } from "@/lib/nav";
 
-const linkClass = "hover:text-white";
+const linkClass =
+  "rounded-sm hover:text-white focus-visible:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export default function Footer() {
   return (
@@ -23,17 +24,27 @@ export default function Footer() {
           />
         </Link>
 
-        <span>
-          לקליפים ולצילום משחקים:{" "}
-          <a
-            href={highClipInstagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white hover:underline"
-          >
-            HighClip Sports
-          </a>
-        </span>
+        <div className="flex flex-col gap-2">
+          <span>
+            לקליפים ולצילום משחקים:{" "}
+            <a
+              href={highClipInstagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm text-white underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              HighClip Sports
+            </a>
+          </span>
+          <span className="flex flex-wrap gap-x-[22px] gap-y-2">
+            <a href={contactInfo.phoneHref} dir="ltr" className={linkClass}>
+              {contactInfo.phone}
+            </a>
+            <a href={`mailto:${contactInfo.email}`} className={linkClass}>
+              {contactInfo.email}
+            </a>
+          </span>
+        </div>
 
         <div className="flex flex-wrap items-center gap-x-[22px] gap-y-2">
           <Link href="/privacy" className={linkClass}>
@@ -41,6 +52,9 @@ export default function Footer() {
           </Link>
           <Link href="/terms" className={linkClass}>
             תקנון האתר
+          </Link>
+          <Link href="/accessibility" className={linkClass}>
+            הצהרת נגישות
           </Link>
           <a
             href={contactInfo.instagram}

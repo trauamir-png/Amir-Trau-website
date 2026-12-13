@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Container from "@/components/Container";
 import { contactInfo } from "@/lib/nav";
 
@@ -89,7 +90,7 @@ export default function TermsPage() {
               <li>
                 בעל האתר מתחייב שלא להעביר את פרטי המשתמשים לצדדים שלישיים,
                 למעט במקרים המחויבים על פי חוק. לפרטים נוספים ראו את{" "}
-                <a href="/privacy" className="font-semibold text-brand-orange-text underline-offset-2 hover:underline">
+                <a href="/privacy" className="rounded-sm font-semibold text-brand-orange-text underline-offset-2 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
                   מדיניות הפרטיות
                 </a>
                 .
@@ -116,7 +117,11 @@ export default function TermsPage() {
             <p className="mt-3">
               בעל האתר רואה חשיבות רבה בהנגשת האתר לכלל האוכלוסייה, בהתאם
               להוראות החוק. אם נתקלתם בבעיית נגישות, אתם מוזמנים לפנות אלינו
-              ונטפל בנושא בהקדם.
+              ונטפל בנושא בהקדם. לפרטים נוספים ראו את{" "}
+              <Link href="/accessibility" className="rounded-sm font-semibold text-brand-orange-text underline-offset-2 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
+                הצהרת הנגישות
+              </Link>
+              .
             </p>
           </div>
 
@@ -134,11 +139,11 @@ export default function TermsPage() {
             <p className="mt-3">
               בכל שאלה הנוגעת לתקנון זה או לשימוש באתר, ניתן לפנות אלינו
               בדוא&quot;ל{" "}
-              <a href={`mailto:${contactInfo.email}`} className="font-semibold text-brand-orange-text underline-offset-2 hover:underline">
+              <a href={`mailto:${contactInfo.email}`} className="rounded-sm font-semibold text-brand-orange-text underline-offset-2 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
                 {contactInfo.email}
               </a>{" "}
               או בטלפון{" "}
-              <a href={contactInfo.phoneHref} className="font-semibold text-brand-orange-text underline-offset-2 hover:underline">
+              <a href={contactInfo.phoneHref} className="rounded-sm font-semibold text-brand-orange-text underline-offset-2 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
                 {contactInfo.phone}
               </a>
               .

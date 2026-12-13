@@ -10,7 +10,7 @@
   --brand-mist: #aeb8d0; /* secondary text on dark */
   --brand-muted: #4b5574; /* secondary text on light */
   --brand-muted-strong: #3a4566; /* supporting paragraph on concrete */
-  --brand-field: #c9cedb; /* form field border */
+  --brand-field: #91949e; /* form field border */
   --brand-line: rgba(15, 24, 48, 0.14); /* list dividers on light */
   --brand-error: #c62828; /* form error message only */
 }

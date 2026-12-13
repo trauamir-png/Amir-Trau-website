@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { WorkImage } from "@/lib/work";
 
 // Masonry: each layout fills its columns greedily (the next image goes to the shortest column),
@@ -75,6 +76,7 @@ export default function WorkGallery({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const open = (i: number, trigger: HTMLElement) => {
     triggerRef.current = trigger;
@@ -90,9 +92,32 @@ export default function WorkGallery({
   const isOpen = openIndex !== null;
   useEffect(() => {
     if (!isOpen) return;
+    // The dialog is rendered straight into <body>; everything else there becomes inert,
+    // so keyboard and screen reader users stay inside the dialog until it closes.
+    const dialog = dialogRef.current;
+    const inerted = Array.from(document.body.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== dialog && !el.inert,
+    );
+    inerted.forEach((el) => (el.inert = true));
     closeRef.current?.focus();
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") close();
+      // Keep Tab cycling between the dialog's buttons.
+      if (e.key === "Tab" && dialog) {
+        const buttons = Array.from(dialog.querySelectorAll<HTMLElement>("button"));
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!dialog.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
       // RTL: the left arrow moves forward.
       if (e.key === "ArrowLeft") step(1);
       if (e.key === "ArrowRight") step(-1);
@@ -104,6 +129,7 @@ export default function WorkGallery({
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      inerted.forEach((el) => (el.inert = false));
       trigger?.focus();
     };
   }, [isOpen, close, step]);
@@ -147,63 +173,66 @@ export default function WorkGallery({
         </div>
       */}
 
-      {current && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={current.alt}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
-          onClick={close}
-        >
-          <div className="relative h-full max-h-[90vh] w-full max-w-5xl">
-            <Image
-              key={current.src}
-              src={current.src}
-              alt={current.alt}
-              fill
-              sizes="(min-width: 1024px) 1024px, 100vw"
-              className="object-contain"
-            />
-          </div>
-
-          <button
-            ref={closeRef}
-            type="button"
+      {current &&
+        createPortal(
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={current.alt}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
             onClick={close}
-            aria-label="סגירה"
-            className="absolute top-4 left-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
           >
-            ×
-          </button>
+            <div className="relative h-full max-h-[90vh] w-full max-w-5xl">
+              <Image
+                key={current.src}
+                src={current.src}
+                alt={current.alt}
+                fill
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                className="object-contain"
+              />
+            </div>
 
-          {images.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  step(-1);
-                }}
-                aria-label="הקודם"
-                className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
-              >
-                ›
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  step(1);
-                }}
-                aria-label="הבא"
-                className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
-              >
-                ‹
-              </button>
-            </>
-          )}
-        </div>
-      )}
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={close}
+              aria-label="סגירה"
+              className="absolute top-4 left-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              ×
+            </button>
+
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(-1);
+                  }}
+                  aria-label="הקודם"
+                  className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  ›
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(1);
+                  }}
+                  aria-label="הבא"
+                  className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  ‹
+                </button>
+              </>
+            )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

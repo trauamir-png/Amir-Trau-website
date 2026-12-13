@@ -2,12 +2,26 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ctaHref, visibleNavLinks } from "@/lib/nav";
 
 export default function Header({ showWork }: { showWork: boolean }) {
   const navLinks = visibleNavLinks(showWork);
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Esc closes the mobile menu and returns focus to the menu button.
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="bg-brand-navy text-white">
@@ -36,8 +50,8 @@ export default function Header({ showWork }: { showWork: boolean }) {
               href={link.href}
               className={
                 link.href === ctaHref
-                  ? "border-b-2 border-brand-orange pb-0.5"
-                  : "opacity-85 transition-opacity hover:opacity-100"
+                  ? "border-b-2 border-brand-orange pb-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  : "opacity-85 transition-opacity hover:opacity-100 focus-visible:opacity-100 rounded-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
               }
             >
               {link.label}
@@ -46,6 +60,7 @@ export default function Header({ showWork }: { showWork: boolean }) {
         </nav>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="relative h-11 w-11 rounded-full shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.4)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
           onClick={() => setOpen((v) => !v)}
@@ -67,7 +82,7 @@ export default function Header({ showWork }: { showWork: boolean }) {
             <Link
               key={link.href}
               href={link.href}
-              className={`py-3 text-lg ${link.href === ctaHref ? "text-white" : "text-white/85"}`}
+              className={`rounded-sm py-3 text-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white ${link.href === ctaHref ? "text-white" : "text-white/85"}`}
               onClick={() => setOpen(false)}
             >
               <span className={link.href === ctaHref ? "border-b-2 border-brand-orange pb-0.5" : ""}>

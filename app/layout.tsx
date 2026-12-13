@@ -103,11 +103,21 @@ export default function RootLayout({
             />
           </noscript>
         )}
+        <a
+          href="#main"
+          className="sr-only rounded bg-white font-semibold text-brand-navy focus:not-sr-only focus:px-4 focus:py-3 focus:fixed focus:top-3 focus:right-3 focus:z-[200] focus:outline-3 focus:outline-offset-2 focus:outline-brand-orange"
+        >
+          דלג לתוכן הראשי
+        </a>
         <Header showWork={showWork} />
-        <main className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
         <Footer />
         <CookieBanner />
-        <WhatsAppFloatButton />
+        <aside aria-label="וואטסאפ">
+          <WhatsAppFloatButton />
+        </aside>
       </body>
     </html>
   );
